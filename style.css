@@ -1,0 +1,94 @@
+:root {
+  --bg: #0a0a0b;
+  --bg-alt: #111113;
+  --fg: #f3efe7;
+  --fg-muted: #a39d93;
+  --accent: #c9a86a;
+  --border: rgba(255, 255, 255, 0.09);
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 var(--sans);
+}
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+.service-card {
+  width: 100%;
+  max-width: 28rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  transition: border-color .2s, transform .2s;
+}
+.service-card:hover { border-color: rgba(201, 168, 106, 0.5); transform: translateY(-2px); }
+.service-card__kicker {
+  margin: 0 0 .75rem;
+  color: var(--accent);
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.service-card__title {
+  margin: 0 0 .75rem;
+  font: 400 clamp(1.5rem, 5vw, 1.9rem)/1.2 var(--serif);
+  overflow-wrap: anywhere;
+}
+.service-card__desc { margin: 0 0 1.25rem; color: var(--fg-muted); }
+.service-card__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+.service-card__options legend { padding: 0; margin-bottom: .4rem; color: var(--fg-muted); font-size: .85rem; }
+.service-card__options label { cursor: pointer; }
+.service-card__options input { accent-color: var(--accent); }
+.service-card__list { margin: 0 0 1.5rem; padding-left: 1.1rem; }
+.service-card__list li { margin-bottom: .25rem; }
+.service-card__list li::marker { color: var(--accent); }
+.service-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+.service-card__price { margin: 0; font: 400 1.5rem var(--serif); color: var(--accent); }
+.service-card__btn {
+  font: inherit;
+  color: var(--bg);
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  padding: .7rem 1.4rem;
+  cursor: pointer;
+}
+.service-card__btn:hover { filter: brightness(1.1); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dialog {
+  max-width: 22rem;
+  background: var(--bg-alt);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+@media (max-width: 400px) {
+  .service-card { padding: 1.5rem 1rem; }
+  .service-card__btn { width: 100%; }
+}

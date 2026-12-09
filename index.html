@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточка услуги — учебное демо ART ZONE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <article class="service-card" id="service-card" aria-labelledby="card-title">
+      <p class="service-card__kicker">Демо · вымышленная услуга</p>
+      <h1 class="service-card__title" id="card-title">Видеовизитка за один съёмочный день</h1>
+      <p class="service-card__desc">Короткий ролик о вас или вашем проекте: сценарий, съёмка, монтаж и цветокоррекция.</p>
+
+      <fieldset class="service-card__options">
+        <legend>Формат</legend>
+        <label><input type="radio" name="pack" value="light" checked> Лайт</label>
+        <label><input type="radio" name="pack" value="standard"> Стандарт</label>
+        <label><input type="radio" name="pack" value="pro"> Про</label>
+      </fieldset>
+
+      <ul class="service-card__list" id="card-list" aria-live="polite"></ul>
+
+      <div class="service-card__footer">
+        <p class="service-card__price" id="card-price" aria-live="polite"></p>
+        <button type="button" class="service-card__btn" id="card-btn">Обсудить проект</button>
+      </div>
+    </article>
+
+    <dialog id="card-dialog" class="dialog">
+      <p>Это учебное демо: кнопка ничего не отправляет и данные не собираются.</p>
+      <button type="button" class="service-card__btn" id="dialog-close">Понятно</button>
+    </dialog>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
